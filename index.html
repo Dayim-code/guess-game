@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Secret Word</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .win {
+            color: green;
+        }
+
+        .lose {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎯 Guess The Secret Word</h1>
+    <p id="attempts">You have 3 guesses left</p>
+
+    <input type="text" id="guessInput" placeholder="Enter your guess...">
+    <br>
+    <button onclick="checkGuess()">Submit</button>
+
+    <div id="message" class="message"></div>
+    <button id="resetBtn" onclick="resetGame()" style="display:none;">🔄 Play Again</button>
+</div>
+
+<script>
+    const secretWord = "curry";
+    let guessCount = 0;
+    const guessLimit = 3;
+
+    function checkGuess() {
+        const input = document.getElementById("guessInput");
+        const message = document.getElementById("message");
+        const attempts = document.getElementById("attempts");
+
+        let guess = input.value.toLowerCase();
+
+        if (guess === "") return;
+
+        guessCount++;
+
+        if (guess === secretWord) {
+            message.textContent = "🎉 You Win!";
+            message.className = "message win";
+            endGame();
+        } 
+        else if (guessCount >= guessLimit) {
+            message.textContent = "❌ Out of guesses! You Lose!";
+            message.className = "message lose";
+            endGame();
+        } 
+        else {
+            message.textContent = "Wrong guess! Try again.";
+            attempts.textContent = "You have " + (guessLimit - guessCount) + " guesses left";
+        }
+
+        input.value = "";
+    }
+
+    function endGame() {
+        document.getElementById("guessInput").disabled = true;
+        document.querySelector("button").disabled = true;
+        document.getElementById("resetBtn").style.display = "inline-block";
+    }
+
+    function resetGame() {
+        guessCount = 0;
+        document.getElementById("guessInput").disabled = false;
+        document.querySelector("button").disabled = false;
+        document.getElementById("message").textContent = "";
+        document.getElementById("attempts").textContent = "You have 3 guesses left";
+        document.getElementById("resetBtn").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
